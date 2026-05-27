@@ -45,45 +45,203 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 <style>
+  :root {
+    --bg: #08080a;
+    --bg-soft: #0e0e12;
+    --line: rgba(255,255,255,0.06);
+    --line-strong: rgba(255,255,255,0.12);
+    --gold: #d4a017;
+    --gold-soft: #e6c46a;
+    --red: #c0392b;
+    --red-soft: #ef9e9e;
+  }
   body {
-    background-color: #0a0a0a;
+    background-color: var(--bg);
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
+    font-feature-settings: "palt";
+    letter-spacing: 0.01em;
   }
   .card-suit { font-family: serif; }
-  .gradient-text {
-    background: linear-gradient(135deg, #d4a017, #c0392b, #d4a017);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    background-size: 200% auto; animation: shimmer 3s linear infinite;
+
+  /* Hairline section divider */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,160,23,0.35), transparent);
   }
-  @keyframes shimmer { to { background-position: 200% center; } }
+
+  /* Refined gradient text */
+  .gradient-text {
+    background: linear-gradient(120deg, #f3d27a 0%, #d4a017 35%, #c0392b 65%, #d4a017 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    background-size: 220% auto; animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 220% center; } }
+
+  /* Card — softer gradient, hairline border, layered shadow */
   .hisoka-card {
-    background: linear-gradient(145deg, #1a1a1a, #141414);
-    border: 1px solid rgba(212,160,23,0.2);
-    transition: all 0.3s ease;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0) 60%),
+      linear-gradient(145deg, #15151a, #0f0f13);
+    border: 1px solid var(--line);
+    transition: transform 0.4s cubic-bezier(.2,.7,.2,1), border-color 0.3s ease, box-shadow 0.4s ease;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 12px 32px -16px rgba(0,0,0,0.6);
   }
   .hisoka-card:hover {
-    border-color: rgba(212,160,23,0.6);
-    transform: translateY(-4px);
-    box-shadow: 0 10px 40px rgba(192,57,43,0.2);
+    border-color: rgba(212,160,23,0.4);
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.05) inset,
+      0 18px 48px -16px rgba(192,57,43,0.18),
+      0 8px 24px -12px rgba(212,160,23,0.12);
   }
-  .suit-bg {
-    position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-  }
+
+  /* Background suits — softer */
+  .suit-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .suit-item {
-    position: absolute; font-size: 1.5rem; opacity: 0.03; color: #d4a017;
+    position: absolute; font-size: 1.5rem; opacity: 0.025; color: var(--gold);
     animation: driftDown linear infinite;
   }
   @keyframes driftDown { from { transform: translateY(-80px) rotate(0deg); } to { transform: translateY(110vh) rotate(360deg); } }
-  .ability-bar { background: linear-gradient(90deg, #c0392b, #d4a017); }
-  .progress-track { background: rgba(255,255,255,0.08); border-radius: 9999px; overflow: hidden; }
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: #0a0a0a; }
-  ::-webkit-scrollbar-thumb { background: #c0392b; border-radius: 2px; }
+
+  /* Stat bar */
+  .ability-bar {
+    background: linear-gradient(90deg, #c0392b 0%, #e36b3a 45%, #d4a017 100%);
+    box-shadow: 0 0 12px rgba(212,160,23,0.25);
+  }
+  .progress-track {
+    background: rgba(255,255,255,0.05);
+    border-radius: 9999px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(212,160,23,0.4); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(212,160,23,0.6); }
+
+  /* Segmented control */
+  .seg {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .seg button {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: #8a8a92;
+    transition: all 0.25s ease;
+  }
+  .seg button:hover { color: #d9d9e0; }
+  .seg button.active-hisoka {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(192,57,43,0.95), rgba(139,30,20,0.95));
+    box-shadow: 0 4px 16px -4px rgba(192,57,43,0.5);
+  }
+  .seg button.active-uvogin {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(139,92,246,0.95), rgba(91,46,178,0.95));
+    box-shadow: 0 4px 16px -4px rgba(139,92,246,0.5);
+  }
+
+  /* Eyebrow label */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(212,160,23,0.04);
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: ''; width: 18px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,160,23,0.6));
+  }
+  .eyebrow::after { background: linear-gradient(90deg, rgba(212,160,23,0.6), transparent); }
+
+  /* Section heading display */
+  .section-display {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  /* Tab underline */
+  .tab-btn {
+    position: relative;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: #6f6f78;
+    transition: color 0.2s ease;
+  }
+  .tab-btn:hover { color: #c8c8d0; }
+  .tab-btn.active { color: #f6e3a0; }
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    left: 18px; right: 18px; bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #c0392b, #d4a017);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
+    border-radius: 2px;
+  }
+  .tab-btn.active::after { transform: scaleX(1); }
+
+  /* Member chip card */
+  .chip-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .chip-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(120% 80% at 0% 0%, var(--accent, transparent) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .chip-card:hover::before { opacity: 0.18; }
+
+  /* Subtle text */
+  .text-mono-wide { letter-spacing: 0.25em; font-feature-settings: "tnum"; }
+
+  /* Hero glow */
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 50% 0%, rgba(192,57,43,0.18) 0%, transparent 70%),
+      radial-gradient(40% 35% at 50% 100%, rgba(212,160,23,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .grade-pill {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hisoka-card:hover .grade-pill {
+    transform: scale(1.04);
+  }
 </style>
 </head>
 <body>
@@ -215,14 +373,17 @@ function StatBar({ label, value, icon, delay }) {
     setTimeout(() => setWidth(value), delay);
   }, []);
   return (
-    <div className="mb-4">
-      <div className="flex justify-between items-center mb-1">
-        <span className="text-sm text-gray-300 font-jp">{icon} {label}</span>
-        <span className="text-sm font-bold" style={{color:'#d4a017'}}>{value}</span>
+    <div className="mb-5">
+      <div className="flex justify-between items-center mb-2">
+        <span className="text-[13px] text-gray-300 font-jp flex items-center gap-2">
+          <span className="opacity-80">{icon}</span>
+          <span style={{letterSpacing:'0.05em'}}>{label}</span>
+        </span>
+        <span className="text-xs font-bold text-mono-wide" style={{color:'#e6c46a'}}>{value}</span>
       </div>
-      <div className="progress-track h-2">
-        <div className="ability-bar h-2 rounded-full transition-all duration-1000 ease-out"
-          style={{width: `${width}%`}} />
+      <div className="progress-track h-1.5">
+        <div className="ability-bar h-1.5 rounded-full transition-all ease-out"
+          style={{width: `${width}%`, transitionDuration:'1200ms'}} />
       </div>
     </div>
   );
@@ -240,26 +401,28 @@ function QuoteCarousel() {
     setTimeout(() => { setIdx(i => (i-1+QUOTES.length) % QUOTES.length); setVisible(true); }, 300);
   };
   return (
-    <div className="hisoka-card rounded-2xl p-8 text-center relative overflow-hidden">
-      <div className="absolute top-4 left-6 text-6xl opacity-10 font-serif" style={{color:'#d4a017'}}>"</div>
-      <div className="absolute bottom-4 right-6 text-6xl opacity-10 font-serif rotate-180" style={{color:'#d4a017'}}>"</div>
+    <div className="hisoka-card rounded-2xl px-8 py-10 text-center relative overflow-hidden">
+      <div className="absolute top-2 left-6 text-7xl opacity-[0.07] font-serif" style={{color:'#d4a017'}}>"</div>
+      <div className="absolute bottom-2 right-6 text-7xl opacity-[0.07] font-serif rotate-180" style={{color:'#d4a017'}}>"</div>
       <div className="transition-opacity duration-300 relative z-10" style={{opacity: visible ? 1 : 0}}>
-        <p className="text-lg leading-relaxed text-gray-100 font-jp mb-4">{QUOTES[idx].ja}</p>
-        <p className="text-sm text-gray-500 italic">{QUOTES[idx].en}</p>
+        <p className="text-lg md:text-xl leading-relaxed text-gray-100 font-jp mb-5" style={{letterSpacing:'0.02em'}}>{QUOTES[idx].ja}</p>
+        <p className="text-xs text-gray-500 italic" style={{letterSpacing:'0.05em'}}>{QUOTES[idx].en}</p>
       </div>
-      <div className="flex justify-center gap-4 mt-6">
-        <button onClick={prev}
-          className="w-10 h-10 rounded-full border border-yellow-700 text-yellow-600 hover:bg-yellow-900/30 transition-all flex items-center justify-center">
+      <div className="flex justify-center items-center gap-5 mt-8 relative z-10">
+        <button onClick={prev} aria-label="Previous"
+          className="w-9 h-9 rounded-full border text-yellow-500 hover:bg-yellow-900/20 hover:border-yellow-500 transition-all flex items-center justify-center"
+          style={{borderColor:'rgba(212,160,23,0.3)'}}>
           ‹
         </button>
-        <div className="flex gap-1 items-center">
+        <div className="flex gap-1.5 items-center">
           {QUOTES.map((_,i) => (
-            <button key={i} onClick={() => setIdx(i)}
-              className={`w-2 h-2 rounded-full transition-all ${i===idx ? 'bg-red-600 w-4' : 'bg-gray-600'}`} />
+            <button key={i} onClick={() => setIdx(i)} aria-label={`Quote ${i+1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${i===idx ? 'w-6 bg-gradient-to-r from-red-600 to-yellow-600' : 'w-1.5 bg-gray-700 hover:bg-gray-500'}`} />
           ))}
         </div>
-        <button onClick={next}
-          className="w-10 h-10 rounded-full border border-yellow-700 text-yellow-600 hover:bg-yellow-900/30 transition-all flex items-center justify-center">
+        <button onClick={next} aria-label="Next"
+          className="w-9 h-9 rounded-full border text-yellow-500 hover:bg-yellow-900/20 hover:border-yellow-500 transition-all flex items-center justify-center"
+          style={{borderColor:'rgba(212,160,23,0.3)'}}>
           ›
         </button>
       </div>
@@ -281,28 +444,22 @@ function App() {
     <div className="min-h-screen text-white font-jp relative" style={{background:'#0a0a0a'}}>
       <SuitBackground />
 
-      <div className="relative z-20 sticky top-0" style={{background:'rgba(8,8,8,0.92)', backdropFilter:'blur(10px)', borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
-        <div className="max-w-4xl mx-auto px-6 py-3 flex justify-center gap-3">
-          <button
-            onClick={() => { setActivePage('hisoka'); setActiveTab('profile'); }}
-            className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all border ${
-              activePage === 'hisoka'
-                ? 'text-red-300 border-red-500 bg-red-900/20'
-                : 'text-gray-400 border-gray-700 hover:text-gray-200'
-            }`}
-          >
-            HISOKA PAGE
-          </button>
-          <button
-            onClick={() => setActivePage('uvogin')}
-            className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all border ${
-              activePage === 'uvogin'
-                ? 'text-violet-200 border-violet-500 bg-violet-900/20'
-                : 'text-gray-400 border-gray-700 hover:text-gray-200'
-            }`}
-          >
-            UVOGIN PAGE
-          </button>
+      <div className="relative z-20 sticky top-0" style={{background:'rgba(8,8,10,0.85)', backdropFilter:'blur(14px) saturate(140%)', borderBottom:'1px solid var(--line)'}}>
+        <div className="max-w-4xl mx-auto px-6 py-3 flex justify-center">
+          <div className="seg">
+            <button
+              onClick={() => { setActivePage('hisoka'); setActiveTab('profile'); }}
+              className={activePage === 'hisoka' ? 'active-hisoka' : ''}
+            >
+              HISOKA
+            </button>
+            <button
+              onClick={() => setActivePage('uvogin')}
+              className={activePage === 'uvogin' ? 'active-uvogin' : ''}
+            >
+              UVOGIN
+            </button>
+          </div>
         </div>
       </div>
 
@@ -310,43 +467,44 @@ function App() {
       <>
 
       {/* Hero */}
-      <div className="relative z-10 overflow-hidden" style={{background:'linear-gradient(180deg, #1a0505 0%, #0a0a0a 100%)'}}>
-        <div className="absolute inset-0" style={{background:'radial-gradient(ellipse at 50% 0%, rgba(192,57,43,0.15) 0%, transparent 60%)'}} />
-        <div className="max-w-4xl mx-auto px-6 py-20 text-center relative">
-          {/* Suit decoration */}
-          <div className="flex justify-center gap-8 mb-8 text-2xl opacity-40">
+      <div className="relative z-10 overflow-hidden" style={{background:'linear-gradient(180deg, #14060a 0%, #08080a 70%)'}}>
+        <div className="hero-glow" />
+        <div className="max-w-4xl mx-auto px-6 pt-24 pb-24 text-center relative">
+          {/* Floating suits */}
+          <div className="flex justify-center gap-10 mb-10 text-xl opacity-50">
             {['♠','♦','♥','♣'].map((s,i) => (
-              <span key={i} style={{color: i%2===0 ? '#d4a017' : '#c0392b', animationDelay:`${i*0.2}s`}}
+              <span key={i} style={{color: i%2===0 ? '#d4a017' : '#c0392b', animationDelay:`${i*0.25}s`}}
                 className="animate-float inline-block">{s}</span>
             ))}
           </div>
 
-          <div className="inline-block mb-6 px-4 py-1 rounded-full border text-xs tracking-widest"
-            style={{borderColor:'rgba(212,160,23,0.3)', color:'#d4a017', background:'rgba(212,160,23,0.05)'}}>
-            HUNTER × HUNTER
+          <div className="mb-8">
+            <span className="eyebrow">HUNTER × HUNTER</span>
           </div>
 
-          <h1 className="text-6xl md:text-8xl font-black mb-4 leading-none tracking-tight">
+          <h1 className="font-black mb-5 leading-none" style={{fontSize:'clamp(3.5rem, 11vw, 7rem)', letterSpacing:'-0.02em'}}>
             <span className="gradient-text">HISOKA</span>
           </h1>
-          <p className="text-2xl text-gray-400 mb-2 font-light tracking-widest">ヒソカ＝モロウ</p>
-          <p className="text-sm text-gray-600 tracking-widest">MOROW</p>
+          <p className="text-xl md:text-2xl text-gray-300 mb-3 font-light" style={{letterSpacing:'0.35em'}}>
+            ヒソカ＝モロウ
+          </p>
+          <p className="text-[11px] text-gray-600" style={{letterSpacing:'0.5em'}}>M · O · R · O · W</p>
 
-          <div className="flex justify-center gap-3 mt-8 flex-wrap">
+          <div className="flex justify-center gap-2 mt-10 flex-wrap">
             {['奇術師', '変化系', '元No.4', '戦闘狂'].map((tag,i) => (
-              <span key={i} className="px-3 py-1 rounded-full text-xs border"
-                style={{borderColor:'rgba(192,57,43,0.4)', color:'#ef9e9e', background:'rgba(192,57,43,0.08)'}}>
+              <span key={i} className="px-3.5 py-1.5 rounded-full text-[11px] border backdrop-blur-sm"
+                style={{borderColor:'rgba(192,57,43,0.35)', color:'#f3b7b7', background:'rgba(192,57,43,0.06)', letterSpacing:'0.1em'}}>
                 {tag}
               </span>
             ))}
           </div>
 
           {/* Link to Alluka page */}
-          <div className="mt-10">
+          <div className="mt-12">
             <a href="arca"
-              className="inline-block px-4 py-2 rounded-full text-xs border transition-all hover:bg-blue-900/20"
-              style={{borderColor:'rgba(91,127,219,0.4)', color:'#a8b8ef'}}>
-              ☆ アルカのページへ
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs border transition-all hover:bg-blue-900/20 hover:border-blue-400/60"
+              style={{borderColor:'rgba(91,127,219,0.35)', color:'#a8b8ef', letterSpacing:'0.15em'}}>
+              <span>☆</span><span>アルカのページへ</span>
             </a>
           </div>
         </div>
@@ -359,16 +517,12 @@ function App() {
 
       {/* Tabs */}
       <div className="relative z-10 sticky top-0"
-        style={{background:'rgba(10,10,10,0.95)', backdropFilter:'blur(12px)', borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
+        style={{background:'rgba(8,8,10,0.85)', backdropFilter:'blur(14px) saturate(140%)', borderBottom:'1px solid var(--line)'}}>
         <div className="max-w-4xl mx-auto px-6">
-          <div className="flex gap-0 overflow-x-auto">
+          <div className="flex gap-0 overflow-x-auto justify-center md:justify-start">
             {tabs.map(tab => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                className={`px-5 py-4 text-sm font-bold whitespace-nowrap transition-all border-b-2 ${
-                  activeTab === tab.id
-                    ? 'border-red-600 text-red-400'
-                    : 'border-transparent text-gray-500 hover:text-gray-300'
-                }`}>
+                className={`tab-btn ${activeTab === tab.id ? 'active' : ''}`}>
                 {tab.label}
               </button>
             ))}
@@ -382,38 +536,39 @@ function App() {
         {/* Profile */}
         {activeTab === 'profile' && (
           <div className="animate-fade-in grid md:grid-cols-2 gap-6">
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-6 flex items-center gap-2" style={{color:'#d4a017'}}>
-                <span>♠</span> 基本プロフィール
+            <div className="hisoka-card rounded-2xl p-7">
+              <h2 className="text-sm font-bold mb-6 flex items-center gap-2.5 uppercase" style={{color:'var(--gold)', letterSpacing:'0.2em'}}>
+                <span className="text-lg">♠</span> Profile
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-1">
                 {PROFILE.map(({ label, value }) => (
-                  <div key={label} className="flex justify-between items-center py-2"
-                    style={{borderBottom:'1px solid rgba(255,255,255,0.05)'}}>
-                    <span className="text-xs text-gray-500 tracking-wider">{label}</span>
-                    <span className="text-sm text-gray-200 font-medium">{value}</span>
+                  <div key={label} className="flex justify-between items-center py-2.5"
+                    style={{borderBottom:'1px solid var(--line)'}}>
+                    <span className="text-[11px] text-gray-500" style={{letterSpacing:'0.15em'}}>{label}</span>
+                    <span className="text-sm text-gray-100 font-medium">{value}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="space-y-5">
-              <div className="hisoka-card rounded-2xl p-6">
-                <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{color:'#d4a017'}}>
-                  <span>♦</span> キャラクター概要
+              <div className="hisoka-card rounded-2xl p-7">
+                <h2 className="text-sm font-bold mb-4 flex items-center gap-2.5 uppercase" style={{color:'var(--gold)', letterSpacing:'0.2em'}}>
+                  <span className="text-lg">♦</span> Overview
                 </h2>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-gray-400 leading-7">
                   ヒソカ・モロウは、『HUNTER×HUNTER』に登場するキャラクター。
                   マジシャンを自称し、戦闘に異常なまでの快楽を見出す謎多き男。
                   強者との闘いを極度に好み、潜在能力の高い者を「未熟な果実」として育てる習性を持つ。
                 </p>
               </div>
 
-              <div className="hisoka-card rounded-2xl p-6"
-                style={{background:'linear-gradient(135deg, rgba(192,57,43,0.1), rgba(212,160,23,0.05))'}}>
-                <h2 className="text-sm font-bold mb-3 text-gray-400 tracking-widest">HUNTER EXAM 第四次試験</h2>
-                <p className="text-3xl font-black gradient-text">通過</p>
-                <p className="text-xs text-gray-600 mt-1">単独実力突破</p>
+              <div className="hisoka-card rounded-2xl p-7 relative overflow-hidden"
+                style={{background:'linear-gradient(135deg, rgba(192,57,43,0.14), rgba(212,160,23,0.06))'}}>
+                <div className="absolute -right-4 -bottom-4 text-[120px] opacity-[0.04] font-black" style={{color:'#d4a017'}}>♠</div>
+                <h2 className="text-[10px] font-bold mb-3 text-gray-400 uppercase relative" style={{letterSpacing:'0.3em'}}>Hunter Exam · 第四次試験</h2>
+                <p className="text-4xl font-black gradient-text relative">通過</p>
+                <p className="text-[11px] text-gray-500 mt-2 relative" style={{letterSpacing:'0.1em'}}>単独実力突破</p>
               </div>
             </div>
           </div>
@@ -424,26 +579,27 @@ function App() {
           <div className="animate-fade-in space-y-6">
             {ABILITIES.map((ab, i) => (
               <div key={i} className="hisoka-card rounded-2xl overflow-hidden">
-                <div className={`bg-gradient-to-r ${ab.color} p-4 flex items-center gap-3`}>
-                  <span className="text-2xl">{ab.icon}</span>
-                  <div>
-                    <h3 className="text-xl font-black">{ab.name}</h3>
-                    <span className="text-xs opacity-75 tracking-wider">{ab.type}</span>
+                <div className={`bg-gradient-to-r ${ab.color} px-6 py-5 flex items-center gap-4 relative overflow-hidden`}>
+                  <div className="absolute -right-6 -top-6 text-[100px] opacity-10 font-black">{ab.icon}</div>
+                  <span className="text-3xl relative">{ab.icon}</span>
+                  <div className="relative">
+                    <h3 className="text-xl font-black tracking-tight">{ab.name}</h3>
+                    <span className="text-[10px] opacity-75 uppercase" style={{letterSpacing:'0.25em'}}>{ab.type}</span>
                   </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-gray-300 text-sm leading-relaxed">{ab.desc}</p>
+                <div className="p-7">
+                  <p className="text-gray-300 text-sm leading-7">{ab.desc}</p>
                 </div>
               </div>
             ))}
 
-            <div className="hisoka-card rounded-2xl p-6 text-center"
-              style={{background:'linear-gradient(135deg, rgba(212,160,23,0.06), rgba(192,57,43,0.06))'}}>
-              <p className="text-4xl mb-3">♦</p>
-              <p className="text-sm text-gray-500 leading-relaxed">
-                「伸縮自在の愛（バンジーガム）」にはゴムとガム両方の性質がある♠<br/>
-                <span className="text-gray-300 italic">— ヒソカ</span>
+            <div className="hisoka-card rounded-2xl p-8 text-center relative overflow-hidden"
+              style={{background:'linear-gradient(135deg, rgba(212,160,23,0.08), rgba(192,57,43,0.06))'}}>
+              <p className="text-4xl mb-4" style={{color:'#d4a017'}}>♦</p>
+              <p className="text-sm text-gray-400 leading-7">
+                「伸縮自在の愛（バンジーガム）」にはゴムとガム両方の性質がある♠
               </p>
+              <p className="text-xs text-gray-500 mt-3 italic" style={{letterSpacing:'0.1em'}}>— ヒソカ</p>
             </div>
           </div>
         )}
@@ -451,9 +607,9 @@ function App() {
         {/* Stats */}
         {activeTab === 'stats' && (
           <div className="animate-fade-in grid md:grid-cols-2 gap-6">
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-6 flex items-center gap-2" style={{color:'#d4a017'}}>
-                <span>♥</span> 戦闘ステータス
+            <div className="hisoka-card rounded-2xl p-7">
+              <h2 className="text-sm font-bold mb-6 flex items-center gap-2.5 uppercase" style={{color:'var(--gold)', letterSpacing:'0.2em'}}>
+                <span className="text-lg">♥</span> Combat Stats
               </h2>
               {STATS.map((s, i) => (
                 <StatBar key={s.label} {...s} delay={i * 150} />
@@ -468,13 +624,18 @@ function App() {
                 { label: '精神的脅威度', grade: 'EX', desc: '読めない行動原理で相手を翻弄', color: '#8b5cf6' },
               ].map((item, i) => (
                 <div key={i} className="hisoka-card rounded-xl p-4 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg flex-shrink-0"
-                    style={{background:`${item.color}22`, color:item.color, border:`1px solid ${item.color}44`}}>
+                  <div className="grade-pill w-12 h-12 rounded-xl flex items-center justify-center font-black text-base flex-shrink-0"
+                    style={{
+                      background:`linear-gradient(135deg, ${item.color}33, ${item.color}11)`,
+                      color:item.color,
+                      border:`1px solid ${item.color}55`,
+                      boxShadow:`0 0 16px -4px ${item.color}44`
+                    }}>
                     {item.grade}
                   </div>
                   <div>
-                    <p className="font-bold text-sm text-gray-200">{item.label}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{item.desc}</p>
+                    <p className="font-bold text-sm text-gray-100" style={{letterSpacing:'0.04em'}}>{item.label}</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -486,10 +647,13 @@ function App() {
         {activeTab === 'quotes' && (
           <div className="animate-fade-in">
             <QuoteCarousel />
-            <div className="mt-6 grid gap-4">
+            <div className="mt-8 grid gap-3">
               {QUOTES.map((q, i) => (
-                <div key={i} className="hisoka-card rounded-xl p-5">
-                  <p className="text-gray-200 text-sm leading-relaxed font-jp">{q.ja}</p>
+                <div key={i} className="hisoka-card rounded-xl px-5 py-4 flex gap-4 items-start">
+                  <span className="text-[10px] font-bold text-mono-wide flex-shrink-0 pt-1" style={{color:'rgba(212,160,23,0.6)'}}>
+                    {String(i+1).padStart(2,'0')}
+                  </span>
+                  <p className="text-gray-200 text-sm leading-7 font-jp">{q.ja}</p>
                 </div>
               ))}
             </div>
@@ -498,14 +662,12 @@ function App() {
       </div>
 
       {/* Phantom Troupe Members */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12">
+      <div className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-12">
+        <div className="hairline mb-12" />
         <div className="text-center mb-10">
-          <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
-            style={{borderColor:'rgba(212,160,23,0.3)', color:'#d4a017', background:'rgba(212,160,23,0.05)'}}>
-            PHANTOM TROUPE — 幻影旅団
-          </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">旅団メンバー</h2>
-          <p className="text-sm text-gray-600">各メンバーのページへアクセス</p>
+          <div className="mb-5"><span className="eyebrow">PHANTOM TROUPE · 幻影旅団</span></div>
+          <h2 className="section-display gradient-text mb-2">旅団メンバー</h2>
+          <p className="text-xs text-gray-600 mt-3" style={{letterSpacing:'0.15em'}}>各メンバーのページへアクセス</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -523,15 +685,16 @@ function App() {
             { name: 'ウボォーギン', num: 'No.11 ✝', role: '最強の拳', file: 'uvogin', color: '#ea580c' },
             { name: 'コルトピ＝トノフメイル', num: 'No.12 ✝', role: 'コピー能力', file: 'kortopi', color: '#6b7280' },
           ].map((member, i) => (
-            <a key={i} href={member.file} className="hisoka-card rounded-xl p-4 block group cursor-pointer">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-xs flex-shrink-0"
-                  style={{background:`${member.color}22`, color: member.color, border:`1px solid ${member.color}44`}}>
+            <a key={i} href={member.file} className="hisoka-card chip-card rounded-xl p-4 block group cursor-pointer"
+              style={{'--accent': member.color + '55'}}>
+              <div className="flex items-center gap-3 relative">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-[11px] flex-shrink-0"
+                  style={{background:`${member.color}1f`, color: member.color, border:`1px solid ${member.color}55`, letterSpacing:'0.05em'}}>
                   {member.num.replace(' ✝', '')}
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-gray-200 truncate group-hover:text-white transition-colors">{member.name}</p>
-                  <p className="text-xs text-gray-500">{member.role}</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5" style={{letterSpacing:'0.05em'}}>{member.role}</p>
                 </div>
               </div>
             </a>
@@ -540,14 +703,16 @@ function App() {
       </div>
 
       {/* Main Characters */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12">
+      <div className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-12">
+        <div className="hairline mb-12" style={{background:'linear-gradient(90deg, transparent, rgba(22,163,74,0.35), transparent)'}} />
         <div className="text-center mb-10">
-          <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
-            style={{borderColor:'rgba(22,163,74,0.3)', color:'#16a34a', background:'rgba(22,163,74,0.05)'}}>
-            MAIN CHARACTERS — 主要キャラクター
+          <div className="mb-5">
+            <span className="eyebrow" style={{color:'#5eead4', borderColor:'rgba(22,163,74,0.25)', background:'rgba(22,163,74,0.04)'}}>
+              MAIN CHARACTERS · 主要キャラクター
+            </span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">メインキャラ</h2>
-          <p className="text-sm text-gray-600">各キャラクターのページへアクセス</p>
+          <h2 className="section-display gradient-text mb-2">メインキャラ</h2>
+          <p className="text-xs text-gray-600 mt-3" style={{letterSpacing:'0.15em'}}>各キャラクターのページへアクセス</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -558,15 +723,16 @@ function App() {
             { name: 'ヒソカ＝モロウ', role: '奇術師', file: 'hisoka', color: '#be185d' },
             { name: 'ジン＝フリークス', role: '遺跡ハンター', file: 'ging', color: '#854d0e' },
           ].map((ch, i) => (
-            <a key={i} href={ch.file} className="hisoka-card rounded-xl p-4 block group cursor-pointer">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-xs flex-shrink-0"
-                  style={{background:`${ch.color}22`, color: ch.color, border:`1px solid ${ch.color}44`}}>
+            <a key={i} href={ch.file} className="hisoka-card chip-card rounded-xl p-4 block group cursor-pointer"
+              style={{'--accent': ch.color + '55'}}>
+              <div className="flex items-center gap-3 relative">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-sm flex-shrink-0"
+                  style={{background:`${ch.color}1f`, color: ch.color, border:`1px solid ${ch.color}55`}}>
                   ★
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-gray-200 truncate group-hover:text-white transition-colors">{ch.name}</p>
-                  <p className="text-xs text-gray-500">{ch.role}</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5" style={{letterSpacing:'0.05em'}}>{ch.role}</p>
                 </div>
               </div>
             </a>
@@ -575,13 +741,15 @@ function App() {
       </div>
 
       {/* Zoldyck Family & Others */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12">
+      <div className="relative z-10 max-w-4xl mx-auto px-6 pt-16 pb-12">
+        <div className="hairline mb-12" style={{background:'linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent)'}} />
         <div className="text-center mb-10">
-          <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
-            style={{borderColor:'rgba(107,33,168,0.3)', color:'#7c3aed', background:'rgba(107,33,168,0.05)'}}>
-            OTHER CHARACTERS — その他キャラクター
+          <div className="mb-5">
+            <span className="eyebrow" style={{color:'#c4b5fd', borderColor:'rgba(124,58,237,0.3)', background:'rgba(124,58,237,0.05)'}}>
+              OTHER CHARACTERS · その他キャラクター
+            </span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">その他キャラ</h2>
+          <h2 className="section-display gradient-text mb-2">その他キャラ</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -595,15 +763,16 @@ function App() {
             { name: 'ゼノ', role: 'ゾルディック家先代', file: 'zeno', color: '#6b21a8' },
             { name: 'シルバ', role: 'ゾルディック家当主', file: 'silva', color: '#475569' },
           ].map((ch, i) => (
-            <a key={i} href={ch.file} className="hisoka-card rounded-xl p-4 block group cursor-pointer">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-xs flex-shrink-0"
-                  style={{background:`${ch.color}22`, color: ch.color, border:`1px solid ${ch.color}44`}}>
+            <a key={i} href={ch.file} className="hisoka-card chip-card rounded-xl p-4 block group cursor-pointer"
+              style={{'--accent': ch.color + '55'}}>
+              <div className="flex items-center gap-3 relative">
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center font-black text-sm flex-shrink-0"
+                  style={{background:`${ch.color}1f`, color: ch.color, border:`1px solid ${ch.color}55`}}>
                   ◆
                 </div>
                 <div className="min-w-0">
                   <p className="font-bold text-sm text-gray-200 truncate group-hover:text-white transition-colors">{ch.name}</p>
-                  <p className="text-xs text-gray-500">{ch.role}</p>
+                  <p className="text-[11px] text-gray-500 mt-0.5" style={{letterSpacing:'0.05em'}}>{ch.role}</p>
                 </div>
               </div>
             </a>
@@ -617,62 +786,69 @@ function App() {
       </div>
 
       {/* Footer */}
-      <footer className="relative z-10 text-center py-10 border-t" style={{borderColor:'rgba(255,255,255,0.05)'}}>
-        <p className="text-2xl mb-2">♠ ♦ ♥ ♣</p>
-        <p className="text-xs text-gray-700">HUNTER × HUNTER © Yoshihiro Togashi / Shueisha</p>
-        <p className="text-xs text-gray-800 mt-1">Fan-made tribute page</p>
+      <footer className="relative z-10 text-center pt-16 pb-12 mt-8" style={{borderTop:'1px solid var(--line)'}}>
+        <div className="flex justify-center gap-6 mb-4 text-xl">
+          <span style={{color:'#d4a017'}}>♠</span>
+          <span style={{color:'#c0392b'}}>♦</span>
+          <span style={{color:'#c0392b'}}>♥</span>
+          <span style={{color:'#d4a017'}}>♣</span>
+        </div>
+        <p className="text-[11px] text-gray-600" style={{letterSpacing:'0.15em'}}>HUNTER × HUNTER © Yoshihiro Togashi / Shueisha</p>
+        <p className="text-[10px] text-gray-700 mt-2" style={{letterSpacing:'0.25em'}}>FAN-MADE TRIBUTE PAGE</p>
       </footer>
       </>
       )}
 
       {activePage === 'uvogin' && (
         <div className="relative z-10 animate-fade-in">
-          <div className="overflow-hidden" style={{background:'linear-gradient(180deg, #140a1f 0%, #0a0a0a 100%)'}}>
-            <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-              <p className="text-xs tracking-[0.3em] text-violet-300 mb-4">GENEI RYODAN</p>
-              <h1 className="text-5xl md:text-7xl font-black mb-4">
-                <span style={{color:'#c4b5fd'}}>UVOGIN</span>
+          <div className="relative overflow-hidden" style={{background:'linear-gradient(180deg, #15082a 0%, #08080a 70%)'}}>
+            <div className="absolute inset-0 pointer-events-none" style={{background:'radial-gradient(60% 50% at 50% 0%, rgba(139,92,246,0.18) 0%, transparent 70%)'}} />
+            <div className="max-w-4xl mx-auto px-6 pt-24 pb-24 text-center relative">
+              <p className="text-[11px] text-violet-300 mb-6" style={{letterSpacing:'0.4em'}}>GENEI RYODAN · No. 11</p>
+              <h1 className="font-black mb-5 leading-none" style={{fontSize:'clamp(3rem, 9vw, 6rem)', letterSpacing:'-0.02em', color:'#c4b5fd', textShadow:'0 4px 24px rgba(139,92,246,0.3)'}}>
+                UVOGIN
               </h1>
-              <p className="text-xl text-gray-300">ウヴォーギン</p>
-              <p className="text-sm text-gray-500 mt-4">「力でねじ伏せる」旅団随一のパワーファイター</p>
+              <p className="text-xl text-gray-300 mb-3" style={{letterSpacing:'0.3em'}}>ウヴォーギン</p>
+              <p className="text-xs text-gray-500 mt-4" style={{letterSpacing:'0.1em'}}>「力でねじ伏せる」旅団随一のパワーファイター</p>
             </div>
           </div>
 
-          <div className="max-w-4xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-6">
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">基本プロフィール</h2>
-              <div className="space-y-3">
+          <div className="max-w-4xl mx-auto px-6 py-14 grid md:grid-cols-2 gap-6">
+            <div className="hisoka-card rounded-2xl p-7">
+              <h2 className="text-sm font-bold mb-6 uppercase" style={{color:'#c4b5fd', letterSpacing:'0.2em'}}>Profile</h2>
+              <div className="space-y-1">
                 {UVOGIN_PROFILE.map(({ label, value }) => (
-                  <div key={label} className="flex justify-between items-center py-2"
-                    style={{borderBottom:'1px solid rgba(255,255,255,0.05)'}}>
-                    <span className="text-xs text-gray-500 tracking-wider">{label}</span>
-                    <span className="text-sm text-gray-200 font-medium">{value}</span>
+                  <div key={label} className="flex justify-between items-center py-2.5"
+                    style={{borderBottom:'1px solid var(--line)'}}>
+                    <span className="text-[11px] text-gray-500" style={{letterSpacing:'0.15em'}}>{label}</span>
+                    <span className="text-sm text-gray-100 font-medium">{value}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">必殺技</h2>
-              <h3 className="text-2xl font-black text-gray-100 mb-2">超破壊拳（ビッグバンインパクト）</h3>
-              <p className="text-sm text-gray-400 leading-relaxed">
+            <div className="hisoka-card rounded-2xl p-7 relative overflow-hidden"
+              style={{background:'linear-gradient(135deg, rgba(139,92,246,0.1), rgba(91,46,178,0.04))'}}>
+              <h2 className="text-sm font-bold mb-4 uppercase" style={{color:'#c4b5fd', letterSpacing:'0.2em'}}>Signature Move</h2>
+              <h3 className="text-2xl font-black text-gray-100 mb-3 tracking-tight">超破壊拳<span className="text-base text-gray-400 ml-2 font-normal">（ビッグバンインパクト）</span></h3>
+              <p className="text-sm text-gray-400 leading-7">
                 強化した拳による一点突破の超威力攻撃。クレーターを生むほどの破壊力を持ち、
                 シンプルながら「強化系」の真髄を体現する技として描かれる。
               </p>
             </div>
 
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-6 text-violet-300">戦闘ステータス</h2>
+            <div className="hisoka-card rounded-2xl p-7">
+              <h2 className="text-sm font-bold mb-6 uppercase" style={{color:'#c4b5fd', letterSpacing:'0.2em'}}>Combat Stats</h2>
               {UVOGIN_STATS.map((s, i) => (
                 <StatBar key={s.label} {...s} delay={i * 120} />
               ))}
             </div>
 
-            <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">名言</h2>
-              <div className="space-y-3">
+            <div className="hisoka-card rounded-2xl p-7">
+              <h2 className="text-sm font-bold mb-5 uppercase" style={{color:'#c4b5fd', letterSpacing:'0.2em'}}>Quotes</h2>
+              <div className="space-y-4">
                 {UVOGIN_QUOTES.map((q, i) => (
-                  <p key={i} className="text-sm text-gray-300 border-l-2 border-violet-400/50 pl-3">{q}</p>
+                  <p key={i} className="text-sm text-gray-300 leading-7 pl-4" style={{borderLeft:'2px solid rgba(139,92,246,0.5)'}}>{q}</p>
                 ))}
               </div>
             </div>
