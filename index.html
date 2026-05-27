@@ -92,6 +92,125 @@
 <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
+// ── i18n ──────────────────────────────────────────────────
+const LANGS = [
+  { code: 'ja', label: '日本語' },
+  { code: 'en', label: 'English' },
+];
+
+const I18N = {
+  ja: {
+    'nav.hisoka': 'ヒソカ',
+    'nav.uvogin': 'ウヴォーギン',
+    'nav.settings': '設定',
+    'tab.profile': '♠ プロフィール',
+    'tab.abilities': '♦ 能力',
+    'tab.stats': '♥ ステータス',
+    'tab.quotes': '♣ 名言',
+    'hero.subtitle': 'ヒソカ＝モロウ',
+    'hero.romaji': 'MOROW',
+    'tag.magician': '奇術師',
+    'tag.transmuter': '変化系',
+    'tag.exNo4': '元No.4',
+    'tag.battleManiac': '戦闘狂',
+    'link.alluka': '☆ アルカのページへ',
+    'section.basicProfile': '基本プロフィール',
+    'section.overview': 'キャラクター概要',
+    'section.overviewText': 'ヒソカ・モロウは、『HUNTER×HUNTER』に登場するキャラクター。マジシャンを自称し、戦闘に異常なまでの快楽を見出す謎多き男。強者との闘いを極度に好み、潜在能力の高い者を「未熟な果実」として育てる習性を持つ。',
+    'section.examLabel': 'HUNTER EXAM 第四次試験',
+    'section.examPass': '通過',
+    'section.examNote': '単独実力突破',
+    'section.battleStats': '戦闘ステータス',
+    'section.quoteFooter': '「伸縮自在の愛（バンジーガム）」にはゴムとガム両方の性質がある♠',
+    'section.quoteFooterAuthor': '— ヒソカ',
+    'section.troupeBadge': 'PHANTOM TROUPE — 幻影旅団',
+    'section.troupeTitle': '旅団メンバー',
+    'section.troupeDesc': '各メンバーのページへアクセス',
+    'section.mainBadge': 'MAIN CHARACTERS — 主要キャラクター',
+    'section.mainTitle': 'メインキャラ',
+    'section.mainDesc': '各キャラクターのページへアクセス',
+    'section.otherBadge': 'OTHER CHARACTERS — その他キャラクター',
+    'section.otherTitle': 'その他キャラ',
+    'settings.title': '設定',
+    'settings.language': '言語',
+    'settings.languageDesc': 'サイト全体の表示言語を切り替えます。設定はこのブラウザに保存されます。',
+    'settings.saved': '保存されました',
+    'footer.copyright': 'HUNTER × HUNTER © 冨樫義博 / 集英社',
+    'footer.fan': 'ファンメイドの紹介ページ',
+    'uvogin.badge': 'GENEI RYODAN',
+    'uvogin.subtitle': 'ウヴォーギン',
+    'uvogin.tagline': '「力でねじ伏せる」旅団随一のパワーファイター',
+    'uvogin.profile': '基本プロフィール',
+    'uvogin.specialMove': '必殺技',
+    'uvogin.bigBangName': '超破壊拳（ビッグバンインパクト）',
+    'uvogin.bigBangDesc': '強化した拳による一点突破の超威力攻撃。クレーターを生むほどの破壊力を持ち、シンプルながら「強化系」の真髄を体現する技として描かれる。',
+    'uvogin.stats': '戦闘ステータス',
+    'uvogin.quotes': '名言',
+  },
+  en: {
+    'nav.hisoka': 'Hisoka',
+    'nav.uvogin': 'Uvogin',
+    'nav.settings': 'Settings',
+    'tab.profile': '♠ Profile',
+    'tab.abilities': '♦ Abilities',
+    'tab.stats': '♥ Stats',
+    'tab.quotes': '♣ Quotes',
+    'hero.subtitle': 'Hisoka Morow',
+    'hero.romaji': 'MOROW',
+    'tag.magician': 'Magician',
+    'tag.transmuter': 'Transmuter',
+    'tag.exNo4': 'Ex-No.4',
+    'tag.battleManiac': 'Battle Maniac',
+    'link.alluka': '☆ Go to Alluka page',
+    'section.basicProfile': 'Basic Profile',
+    'section.overview': 'Character Overview',
+    'section.overviewText': 'Hisoka Morow is a character from HUNTER×HUNTER. A self-proclaimed magician and a mysterious man who finds extreme pleasure in combat. He loves fighting strong opponents and has a habit of nurturing those with high potential as "unripe fruit."',
+    'section.examLabel': 'HUNTER EXAM 4th Phase',
+    'section.examPass': 'PASSED',
+    'section.examNote': 'Solo breakthrough',
+    'section.battleStats': 'Combat Stats',
+    'section.quoteFooter': 'Bungee Gum has the properties of both rubber and gum ♠',
+    'section.quoteFooterAuthor': '— Hisoka',
+    'section.troupeBadge': 'PHANTOM TROUPE',
+    'section.troupeTitle': 'Troupe Members',
+    'section.troupeDesc': 'Visit each member’s page',
+    'section.mainBadge': 'MAIN CHARACTERS',
+    'section.mainTitle': 'Main Characters',
+    'section.mainDesc': 'Visit each character’s page',
+    'section.otherBadge': 'OTHER CHARACTERS',
+    'section.otherTitle': 'Others',
+    'settings.title': 'Settings',
+    'settings.language': 'Language',
+    'settings.languageDesc': 'Switch the display language for this site. Your choice is saved in this browser.',
+    'settings.saved': 'Saved',
+    'footer.copyright': 'HUNTER × HUNTER © Yoshihiro Togashi / Shueisha',
+    'footer.fan': 'Fan-made tribute page',
+    'uvogin.badge': 'GENEI RYODAN',
+    'uvogin.subtitle': 'Uvogin',
+    'uvogin.tagline': 'The Troupe’s mightiest power fighter who "crushes by force"',
+    'uvogin.profile': 'Basic Profile',
+    'uvogin.specialMove': 'Signature Move',
+    'uvogin.bigBangName': 'Big Bang Impact',
+    'uvogin.bigBangDesc': 'A single-point-breakthrough super-power attack with an enhanced fist. With destructive power that creates craters, it is depicted as a technique that embodies the essence of the Enhancer category despite its simplicity.',
+    'uvogin.stats': 'Combat Stats',
+    'uvogin.quotes': 'Quotes',
+  },
+};
+
+const LANG_KEY = 'hiska.lang';
+
+function getInitialLang() {
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved && I18N[saved]) return saved;
+  } catch (e) {}
+  return 'ja';
+}
+
+function useTranslator(lang) {
+  return (key) => (I18N[lang] && I18N[lang][key]) || (I18N.ja[key]) || key;
+}
+
 // ── Data ──────────────────────────────────────────────────
 const QUOTES = [
   { ja: "キミの敗因は容量（メモリ）のムダ使い♥", en: "Your downfall was the waste of your memory capacity." },
@@ -228,7 +347,7 @@ function StatBar({ label, value, icon, delay }) {
   );
 }
 
-function QuoteCarousel() {
+function QuoteCarousel({ lang = 'ja' }) {
   const [idx, setIdx] = useState(0);
   const [visible, setVisible] = useState(true);
   const next = () => {
@@ -239,13 +358,15 @@ function QuoteCarousel() {
     setVisible(false);
     setTimeout(() => { setIdx(i => (i-1+QUOTES.length) % QUOTES.length); setVisible(true); }, 300);
   };
+  const primary = lang === 'en' ? QUOTES[idx].en : QUOTES[idx].ja;
+  const secondary = lang === 'en' ? QUOTES[idx].ja : QUOTES[idx].en;
   return (
     <div className="hisoka-card rounded-2xl p-8 text-center relative overflow-hidden">
       <div className="absolute top-4 left-6 text-6xl opacity-10 font-serif" style={{color:'#d4a017'}}>"</div>
       <div className="absolute bottom-4 right-6 text-6xl opacity-10 font-serif rotate-180" style={{color:'#d4a017'}}>"</div>
       <div className="transition-opacity duration-300 relative z-10" style={{opacity: visible ? 1 : 0}}>
-        <p className="text-lg leading-relaxed text-gray-100 font-jp mb-4">{QUOTES[idx].ja}</p>
-        <p className="text-sm text-gray-500 italic">{QUOTES[idx].en}</p>
+        <p className="text-lg leading-relaxed text-gray-100 font-jp mb-4">{primary}</p>
+        <p className="text-sm text-gray-500 italic">{secondary}</p>
       </div>
       <div className="flex justify-center gap-4 mt-6">
         <button onClick={prev}
@@ -267,14 +388,68 @@ function QuoteCarousel() {
   );
 }
 
+function SettingsPage({ lang, setLang, t }) {
+  const [savedFlash, setSavedFlash] = useState(false);
+  const onSelect = (code) => {
+    setLang(code);
+    setSavedFlash(true);
+    setTimeout(() => setSavedFlash(false), 1500);
+  };
+  return (
+    <div className="relative z-10 animate-fade-in max-w-2xl mx-auto px-6 py-16">
+      <h1 className="text-3xl font-black gradient-text mb-2">{t('settings.title')}</h1>
+      <div className="h-px w-16 my-6" style={{background:'linear-gradient(90deg, #d4a017, transparent)'}} />
+
+      <div className="hisoka-card rounded-2xl p-6">
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-lg font-bold" style={{color:'#d4a017'}}>{t('settings.language')}</h2>
+          {savedFlash && (
+            <span className="text-xs px-2 py-1 rounded-full"
+              style={{background:'rgba(22,163,74,0.15)', color:'#86efac', border:'1px solid rgba(22,163,74,0.35)'}}>
+              ✓ {t('settings.saved')}
+            </span>
+          )}
+        </div>
+        <p className="text-sm text-gray-500 mb-5">{t('settings.languageDesc')}</p>
+        <div className="grid grid-cols-2 gap-3">
+          {LANGS.map(({ code, label }) => (
+            <button key={code} onClick={() => onSelect(code)}
+              className={`px-4 py-3 rounded-xl text-sm font-bold transition-all border ${
+                lang === code
+                  ? 'text-red-300 border-red-500 bg-red-900/20'
+                  : 'text-gray-400 border-gray-700 hover:text-gray-200 hover:border-gray-500'
+              }`}>
+              {label}
+              {lang === code && <span className="ml-2">✓</span>}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [activePage, setActivePage] = useState('hisoka');
   const [activeTab, setActiveTab] = useState('profile');
+  const [lang, setLangState] = useState(getInitialLang);
+  const t = useTranslator(lang);
+
+  const setLang = (next) => {
+    setLangState(next);
+    try { localStorage.setItem(LANG_KEY, next); } catch (e) {}
+    if (typeof document !== 'undefined') document.documentElement.lang = next;
+  };
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  }, [lang]);
+
   const tabs = [
-    { id: 'profile', label: '♠ プロフィール' },
-    { id: 'abilities', label: '♦ 能力' },
-    { id: 'stats', label: '♥ ステータス' },
-    { id: 'quotes', label: '♣ 名言' },
+    { id: 'profile', label: t('tab.profile') },
+    { id: 'abilities', label: t('tab.abilities') },
+    { id: 'stats', label: t('tab.stats') },
+    { id: 'quotes', label: t('tab.quotes') },
   ];
 
   return (
@@ -282,7 +457,7 @@ function App() {
       <SuitBackground />
 
       <div className="relative z-20 sticky top-0" style={{background:'rgba(8,8,8,0.92)', backdropFilter:'blur(10px)', borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
-        <div className="max-w-4xl mx-auto px-6 py-3 flex justify-center gap-3">
+        <div className="max-w-4xl mx-auto px-6 py-3 flex justify-center gap-3 flex-wrap">
           <button
             onClick={() => { setActivePage('hisoka'); setActiveTab('profile'); }}
             className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all border ${
@@ -291,7 +466,7 @@ function App() {
                 : 'text-gray-400 border-gray-700 hover:text-gray-200'
             }`}
           >
-            HISOKA PAGE
+            {t('nav.hisoka')}
           </button>
           <button
             onClick={() => setActivePage('uvogin')}
@@ -301,10 +476,25 @@ function App() {
                 : 'text-gray-400 border-gray-700 hover:text-gray-200'
             }`}
           >
-            UVOGIN PAGE
+            {t('nav.uvogin')}
+          </button>
+          <button
+            onClick={() => setActivePage('settings')}
+            className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all border ${
+              activePage === 'settings'
+                ? 'text-yellow-200 border-yellow-500 bg-yellow-900/20'
+                : 'text-gray-400 border-gray-700 hover:text-gray-200'
+            }`}
+            aria-label={t('settings.title')}
+          >
+            ⚙ {t('nav.settings')}
           </button>
         </div>
       </div>
+
+      {activePage === 'settings' && (
+        <SettingsPage lang={lang} setLang={setLang} t={t} />
+      )}
 
       {activePage === 'hisoka' && (
       <>
@@ -329,11 +519,11 @@ function App() {
           <h1 className="text-6xl md:text-8xl font-black mb-4 leading-none tracking-tight">
             <span className="gradient-text">HISOKA</span>
           </h1>
-          <p className="text-2xl text-gray-400 mb-2 font-light tracking-widest">ヒソカ＝モロウ</p>
-          <p className="text-sm text-gray-600 tracking-widest">MOROW</p>
+          <p className="text-2xl text-gray-400 mb-2 font-light tracking-widest">{t('hero.subtitle')}</p>
+          <p className="text-sm text-gray-600 tracking-widest">{t('hero.romaji')}</p>
 
           <div className="flex justify-center gap-3 mt-8 flex-wrap">
-            {['奇術師', '変化系', '元No.4', '戦闘狂'].map((tag,i) => (
+            {[t('tag.magician'), t('tag.transmuter'), t('tag.exNo4'), t('tag.battleManiac')].map((tag,i) => (
               <span key={i} className="px-3 py-1 rounded-full text-xs border"
                 style={{borderColor:'rgba(192,57,43,0.4)', color:'#ef9e9e', background:'rgba(192,57,43,0.08)'}}>
                 {tag}
@@ -346,7 +536,7 @@ function App() {
             <a href="arca"
               className="inline-block px-4 py-2 rounded-full text-xs border transition-all hover:bg-blue-900/20"
               style={{borderColor:'rgba(91,127,219,0.4)', color:'#a8b8ef'}}>
-              ☆ アルカのページへ
+              {t('link.alluka')}
             </a>
           </div>
         </div>
@@ -384,7 +574,7 @@ function App() {
           <div className="animate-fade-in grid md:grid-cols-2 gap-6">
             <div className="hisoka-card rounded-2xl p-6">
               <h2 className="text-lg font-bold mb-6 flex items-center gap-2" style={{color:'#d4a017'}}>
-                <span>♠</span> 基本プロフィール
+                <span>♠</span> {t('section.basicProfile')}
               </h2>
               <div className="space-y-3">
                 {PROFILE.map(({ label, value }) => (
@@ -400,20 +590,18 @@ function App() {
             <div className="space-y-5">
               <div className="hisoka-card rounded-2xl p-6">
                 <h2 className="text-lg font-bold mb-4 flex items-center gap-2" style={{color:'#d4a017'}}>
-                  <span>♦</span> キャラクター概要
+                  <span>♦</span> {t('section.overview')}
                 </h2>
                 <p className="text-sm text-gray-400 leading-relaxed">
-                  ヒソカ・モロウは、『HUNTER×HUNTER』に登場するキャラクター。
-                  マジシャンを自称し、戦闘に異常なまでの快楽を見出す謎多き男。
-                  強者との闘いを極度に好み、潜在能力の高い者を「未熟な果実」として育てる習性を持つ。
+                  {t('section.overviewText')}
                 </p>
               </div>
 
               <div className="hisoka-card rounded-2xl p-6"
                 style={{background:'linear-gradient(135deg, rgba(192,57,43,0.1), rgba(212,160,23,0.05))'}}>
-                <h2 className="text-sm font-bold mb-3 text-gray-400 tracking-widest">HUNTER EXAM 第四次試験</h2>
-                <p className="text-3xl font-black gradient-text">通過</p>
-                <p className="text-xs text-gray-600 mt-1">単独実力突破</p>
+                <h2 className="text-sm font-bold mb-3 text-gray-400 tracking-widest">{t('section.examLabel')}</h2>
+                <p className="text-3xl font-black gradient-text">{t('section.examPass')}</p>
+                <p className="text-xs text-gray-600 mt-1">{t('section.examNote')}</p>
               </div>
             </div>
           </div>
@@ -441,8 +629,8 @@ function App() {
               style={{background:'linear-gradient(135deg, rgba(212,160,23,0.06), rgba(192,57,43,0.06))'}}>
               <p className="text-4xl mb-3">♦</p>
               <p className="text-sm text-gray-500 leading-relaxed">
-                「伸縮自在の愛（バンジーガム）」にはゴムとガム両方の性質がある♠<br/>
-                <span className="text-gray-300 italic">— ヒソカ</span>
+                {t('section.quoteFooter')}<br/>
+                <span className="text-gray-300 italic">{t('section.quoteFooterAuthor')}</span>
               </p>
             </div>
           </div>
@@ -453,7 +641,7 @@ function App() {
           <div className="animate-fade-in grid md:grid-cols-2 gap-6">
             <div className="hisoka-card rounded-2xl p-6">
               <h2 className="text-lg font-bold mb-6 flex items-center gap-2" style={{color:'#d4a017'}}>
-                <span>♥</span> 戦闘ステータス
+                <span>♥</span> {t('section.battleStats')}
               </h2>
               {STATS.map((s, i) => (
                 <StatBar key={s.label} {...s} delay={i * 150} />
@@ -485,11 +673,11 @@ function App() {
         {/* Quotes */}
         {activeTab === 'quotes' && (
           <div className="animate-fade-in">
-            <QuoteCarousel />
+            <QuoteCarousel lang={lang} />
             <div className="mt-6 grid gap-4">
               {QUOTES.map((q, i) => (
                 <div key={i} className="hisoka-card rounded-xl p-5">
-                  <p className="text-gray-200 text-sm leading-relaxed font-jp">{q.ja}</p>
+                  <p className="text-gray-200 text-sm leading-relaxed font-jp">{lang === 'en' ? q.en : q.ja}</p>
                 </div>
               ))}
             </div>
@@ -502,10 +690,10 @@ function App() {
         <div className="text-center mb-10">
           <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
             style={{borderColor:'rgba(212,160,23,0.3)', color:'#d4a017', background:'rgba(212,160,23,0.05)'}}>
-            PHANTOM TROUPE — 幻影旅団
+            {t('section.troupeBadge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">旅団メンバー</h2>
-          <p className="text-sm text-gray-600">各メンバーのページへアクセス</p>
+          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">{t('section.troupeTitle')}</h2>
+          <p className="text-sm text-gray-600">{t('section.troupeDesc')}</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -544,10 +732,10 @@ function App() {
         <div className="text-center mb-10">
           <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
             style={{borderColor:'rgba(22,163,74,0.3)', color:'#16a34a', background:'rgba(22,163,74,0.05)'}}>
-            MAIN CHARACTERS — 主要キャラクター
+            {t('section.mainBadge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">メインキャラ</h2>
-          <p className="text-sm text-gray-600">各キャラクターのページへアクセス</p>
+          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">{t('section.mainTitle')}</h2>
+          <p className="text-sm text-gray-600">{t('section.mainDesc')}</p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -579,9 +767,9 @@ function App() {
         <div className="text-center mb-10">
           <div className="inline-block mb-4 px-4 py-1 rounded-full border text-xs tracking-widest"
             style={{borderColor:'rgba(107,33,168,0.3)', color:'#7c3aed', background:'rgba(107,33,168,0.05)'}}>
-            OTHER CHARACTERS — その他キャラクター
+            {t('section.otherBadge')}
           </div>
-          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">その他キャラ</h2>
+          <h2 className="text-3xl md:text-4xl font-black gradient-text mb-2">{t('section.otherTitle')}</h2>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
@@ -619,8 +807,8 @@ function App() {
       {/* Footer */}
       <footer className="relative z-10 text-center py-10 border-t" style={{borderColor:'rgba(255,255,255,0.05)'}}>
         <p className="text-2xl mb-2">♠ ♦ ♥ ♣</p>
-        <p className="text-xs text-gray-700">HUNTER × HUNTER © Yoshihiro Togashi / Shueisha</p>
-        <p className="text-xs text-gray-800 mt-1">Fan-made tribute page</p>
+        <p className="text-xs text-gray-700">{t('footer.copyright')}</p>
+        <p className="text-xs text-gray-800 mt-1">{t('footer.fan')}</p>
       </footer>
       </>
       )}
@@ -629,18 +817,18 @@ function App() {
         <div className="relative z-10 animate-fade-in">
           <div className="overflow-hidden" style={{background:'linear-gradient(180deg, #140a1f 0%, #0a0a0a 100%)'}}>
             <div className="max-w-4xl mx-auto px-6 py-20 text-center">
-              <p className="text-xs tracking-[0.3em] text-violet-300 mb-4">GENEI RYODAN</p>
+              <p className="text-xs tracking-[0.3em] text-violet-300 mb-4">{t('uvogin.badge')}</p>
               <h1 className="text-5xl md:text-7xl font-black mb-4">
                 <span style={{color:'#c4b5fd'}}>UVOGIN</span>
               </h1>
-              <p className="text-xl text-gray-300">ウヴォーギン</p>
-              <p className="text-sm text-gray-500 mt-4">「力でねじ伏せる」旅団随一のパワーファイター</p>
+              <p className="text-xl text-gray-300">{t('uvogin.subtitle')}</p>
+              <p className="text-sm text-gray-500 mt-4">{t('uvogin.tagline')}</p>
             </div>
           </div>
 
           <div className="max-w-4xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-6">
             <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">基本プロフィール</h2>
+              <h2 className="text-lg font-bold mb-5 text-violet-300">{t('uvogin.profile')}</h2>
               <div className="space-y-3">
                 {UVOGIN_PROFILE.map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-center py-2"
@@ -653,23 +841,22 @@ function App() {
             </div>
 
             <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">必殺技</h2>
-              <h3 className="text-2xl font-black text-gray-100 mb-2">超破壊拳（ビッグバンインパクト）</h3>
+              <h2 className="text-lg font-bold mb-5 text-violet-300">{t('uvogin.specialMove')}</h2>
+              <h3 className="text-2xl font-black text-gray-100 mb-2">{t('uvogin.bigBangName')}</h3>
               <p className="text-sm text-gray-400 leading-relaxed">
-                強化した拳による一点突破の超威力攻撃。クレーターを生むほどの破壊力を持ち、
-                シンプルながら「強化系」の真髄を体現する技として描かれる。
+                {t('uvogin.bigBangDesc')}
               </p>
             </div>
 
             <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-6 text-violet-300">戦闘ステータス</h2>
+              <h2 className="text-lg font-bold mb-6 text-violet-300">{t('uvogin.stats')}</h2>
               {UVOGIN_STATS.map((s, i) => (
                 <StatBar key={s.label} {...s} delay={i * 120} />
               ))}
             </div>
 
             <div className="hisoka-card rounded-2xl p-6">
-              <h2 className="text-lg font-bold mb-5 text-violet-300">名言</h2>
+              <h2 className="text-lg font-bold mb-5 text-violet-300">{t('uvogin.quotes')}</h2>
               <div className="space-y-3">
                 {UVOGIN_QUOTES.map((q, i) => (
                   <p key={i} className="text-sm text-gray-300 border-l-2 border-violet-400/50 pl-3">{q}</p>
