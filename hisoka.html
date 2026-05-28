@@ -29,6 +29,7 @@
   }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script src="data/hisoka.js"></script>
 <style>
   body { background-color: #0a0a0a; }
   .gradient-text {
@@ -55,24 +56,9 @@
 <script type="text/babel">
 const { useState } = React;
 
-const QUOTES = [
-  { ja: "そんな目でみつめるなよ。興奮しちゃうじゃないか。", en: "Don't look at me like that. You'll get me excited." },
-  { ja: "いい！！！キミ すごくいいよ！！！その瞳！！その表情！！", en: "Yes!!! You're amazing!!! Those eyes!! That expression!!" },
-  { ja: "今のキミはボクに生かされている", en: "Right now, you're alive because I allow it." },
-  { ja: "そろそろ狩るか…", en: "Time to hunt..." },
-  { ja: "やっぱり便利…僕の薄っぺらな嘘（ドッキリテクスチャー）", en: "So convenient... my Texture Surprise." },
-];
-
-const PROFILE = [
-  { label: "本名", value: "ヒソカ＝モロウ" },
-  { label: "念の系統", value: "変化系" },
-  { label: "誕生日", value: "6月6日" },
-  { label: "血液型", value: "B型" },
-  { label: "身長", value: "187 cm" },
-  { label: "体重", value: "91 kg" },
-  { label: "特徴", value: "トランプ使い" },
-  { label: "元所属", value: "幻影旅団（偽装）" },
-];
+const DATA = window.CHARA_DATA;
+const QUOTES = DATA.quotes;
+const PROFILE = DATA.profile;
 
 function QuoteCarousel() {
   const [idx, setIdx] = useState(0);
@@ -107,17 +93,16 @@ function App() {
       <div className="overflow-hidden" style={{background:'linear-gradient(180deg, #be185d18 0%, #0a0a0a 100%)'}}>
         <div className="max-w-4xl mx-auto px-6 py-20 text-center">
           <div className="inline-block mb-6 px-4 py-1 rounded-full border text-xs tracking-widest" style={{borderColor:'#be185d44', color:'#f9a8d4', background:'#be185d0d'}}>
-            奇術師
+            {DATA.role}
           </div>
           <h1 className="text-6xl md:text-8xl font-black mb-4 leading-none tracking-tight">
-            <span className="gradient-text">HISOKA MOROW</span>
+            <span className="gradient-text">{DATA.nameEn}</span>
           </h1>
-          <p className="text-2xl text-gray-400 mb-2 font-light tracking-widest">ヒソカ＝モロウ</p>
+          <p className="text-2xl text-gray-400 mb-2 font-light tracking-widest">{DATA.nameJa}</p>
           <div className="flex justify-center gap-3 mt-8 flex-wrap">
-            {
-            <span className="px-3 py-1 rounded-full text-xs border" style={{borderColor:'#be185d66', color:'#f9a8d4', background:'#be185d11'}}>変化系</span>
-            <span className="px-3 py-1 rounded-full text-xs border" style={{borderColor:'#be185d66', color:'#f9a8d4', background:'#be185d11'}}>奇術師</span>
-            <span className="px-3 py-1 rounded-full text-xs border" style={{borderColor:'#be185d66', color:'#f9a8d4', background:'#be185d11'}}>戦闘狂</span>}
+            {DATA.tags.map(tag => (
+              <span key={tag} className="px-3 py-1 rounded-full text-xs border" style={{borderColor:'#be185d66', color:'#f9a8d4', background:'#be185d11'}}>{tag}</span>
+            ))}
           </div>
         </div>
       </div>
@@ -151,7 +136,7 @@ function App() {
             </div>
             <div className="chara-card rounded-2xl p-6">
               <h2 className="text-lg font-bold mb-4" style={{color:'#f9a8d4'}}>キャラクター概要</h2>
-              <p className="text-sm text-gray-400 leading-relaxed">戦闘に異常なまでの快楽を見出す謎の奇術師。強者との闘いを極度に好み、潜在能力の高い者を「未熟な果実」として育てる。伸縮自在の愛（バンジーガム）と薄っぺらな嘘（ドッキリテクスチャー）を使う。</p>
+              <p className="text-sm text-gray-400 leading-relaxed">{DATA.overview}</p>
             </div>
           </div>
         )}
