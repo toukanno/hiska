@@ -161,6 +161,15 @@ const UVOGIN_QUOTES = [
 ];
 
 // ── Ad Component ──────────────────────────────────────────
+// トップから各キャラクターページへ行けるようにするための一覧（slug は同じ階層の HTML ファイル名）
+const CHARACTER_GROUPS = [
+  { label: '主人公たち', members: [['gon','ゴン'],['killua','キルア'],['kurapika','クラピカ'],['leorio','レオリオ'],['hisoka','ヒソカ']] },
+  { label: '幻影旅団', members: [['chrollo','クロロ'],['nobunaga','ノブナガ'],['feitan','フェイタン'],['machi','マチ'],['kalluto','カルト'],['phinks','フィンクス'],['shalnark','シャルナーク'],['franklin','フランクリン'],['shizuku','シズク'],['pakunoda','パクノダ'],['bonolenov','ボノレノフ'],['uvogin','ウボォーギン'],['kortopi','コルトピ']] },
+  { label: 'ゾルディック家', members: [['zeno','ゼノ'],['silva','シルバ'],['illumi','イルミ'],['arca','アルカ']] },
+  { label: 'ハンター', members: [['ging','ジン'],['netero','ネテロ'],['bisky','ビスケ'],['morel','モラウ']] },
+  { label: 'キメラアント編', members: [['meruem','メルエム'],['pitou','ネフェルピトー'],['komugi','コムギ']] },
+];
+
 function AdBanner({ slot, format = "auto", className = "" }) {
   const adRef = useRef(null);
   const pushed = useRef(false);
@@ -341,14 +350,23 @@ function App() {
             ))}
           </div>
 
-          {/* Link to Alluka page */}
-          <div className="mt-10">
-            <a href="arca"
-              className="inline-block px-4 py-2 rounded-full text-xs border transition-all hover:bg-blue-900/20"
-              style={{borderColor:'rgba(91,127,219,0.4)', color:'#a8b8ef'}}>
-              ☆ アルカのページへ
-            </a>
-          </div>
+          {/* 全キャラクターページへのリンク */}
+          <nav className="mt-10 text-left" aria-label="キャラクター一覧">
+            {CHARACTER_GROUPS.map(group => (
+              <div key={group.label} className="mt-5">
+                <p className="text-xs text-gray-500 tracking-widest mb-2 text-center">{group.label}</p>
+                <div className="flex justify-center gap-2 flex-wrap">
+                  {group.members.map(([slug, name]) => (
+                    <a key={slug} href={slug}
+                      className="inline-block px-3 py-1.5 rounded-full text-xs border transition-all hover:bg-blue-900/20"
+                      style={{borderColor:'rgba(91,127,219,0.4)', color:'#a8b8ef'}}>
+                      {name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
         </div>
       </div>
 
